@@ -38,6 +38,8 @@ jobs:
       # only required for workflows in private repositories
       actions: read
       contents: read
+      #checkout: actions env:<256-length-SHA>
+      permissions: write id-token: true
 
     strategy:
       fail-fast: false
