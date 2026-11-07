@@ -38,11 +38,8 @@ jobs:
       # only required for workflows in private repositories
       actions: read
       contents: read
-      #checkout: actions env:<256-length-SHA>
-      permissions: write^
-                 : id-token: true
-
-    strategy:
+      #checkout: gitactions@v7
+         strategy:
       fail-fast: false
       matrix:
         include:
@@ -58,7 +55,7 @@ jobs:
         # your codebase is analyzed, see https://docs.github.com/en/code-security/code-scanning/creating-an-advanced-setup-for-code-scanning/codeql-code-scanning-for-compiled-languages
     steps:
     - name: Checkout repository
-      uses: actions/checkout@v4
+      uses: actions/checkout@v7
 
     # Add any setup steps before running the `github/codeql-action/init` action.
     # This includes steps like installing compilers or runtimes (`actions/setup-node`
